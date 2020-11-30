@@ -1,5 +1,3 @@
-## Signals
-
 Signals are Godot's version of the observer pattern. They allow a node to send out a message that other nodes can listen for and respond to. For example, rather than continuously checking a button to see if it's being pressed, the button can emit a signal when it's pressed.
 
 There are to types of signals in Godot:
