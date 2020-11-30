@@ -7,7 +7,7 @@ Signals are Godot's version of the observer pattern. They allow a node to send o
 There are to types of signals in Godot:
 
 1. **Built-in**. These signals comes with Godot and you don't need to create them. They emit the signal by default and you can connect to them in two ways:
-    - From the editor: *Scene/Node* -> *Node/Signal* -> *<signal>* -> *Connect*
+    - From the editor: *Scene/Node* -> *Node/Signal* -> *<signal\>* -> *Connect*
     - From code: `<source_node>.connect(<signal_name>, <target_node>, <target_function_name>)`
 
     Example of connecting to the body_entered signal from a Kinematic Body scene node called Zone:
