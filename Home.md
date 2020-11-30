@@ -1,160 +1,60 @@
 # Welcome to the Godot wiki!
 
-## Signals
+## Clickeable Area2D
 
-Signals are Godot's version of the observer pattern. They allow a node to send out a message that other nodes can listen for and respond to. For example, rather than continuously checking a button to see if it's being pressed, the button can emit a signal when it's pressed.
-
-There are to types of signals in Godot:
-
-1. **Built-in**. These signals comes with Godot and you don't need to create them. They emit the signal by default and you can connect to them in two ways:
-    - From the editor: *Scene/Node* -> *Node/Signal* -> *<signal\>* -> *Connect*
-    - From code: `<source_node>.connect(<signal_name>, <target_node>, <target_function_name>)`
-
-    Example of connecting to the body_entered signal from a Kinematic Body scene node called Zone:
-    ```
-    connect("body_entered",self,"_on_Zone_body_entered")
-    ```
-
-    If you are connecting from a different scene:
-    ```
-    get_parent().get_node("Zone").connect("body_entered",self,"_on_Zone_body_entered")
-    get_tree().get_root().get_node("Zone", true, false).connect("body_entered",self,"_on_Zone_body_entered")
-    ```
-    You can use either `get_node()` or `find_node()`
-
-2. **Custom**. You can create your own signals. They need the following:
-    - Name: `signal my_signal`
-    - Emitter: `emit_signal("my_signal")`
-
-    Example:
-    ```
-    signal my_signal
-
-    func _ready():
-    emit_signal("my_signal")
-    ```
-    You can connect to your custom signal as you will do with a built in signal:
-    ```
-    connect.("my_signal",self,"_on_my_signal_function")
-    ```
-
-Example of a connected function:
+When left clicking in an Area2D, the message "Object has been clicked" will appear in the debug window. Create the following script to an Area2D node:
 ```
-func _on_Zone_body_entered():
-  if body.is_in_group("players"):
-    print("Hello World")
+func _input_event(viewport, event, shape_idx):
+  if (event is InputEventMouseButton and event.button_index == BUTTON_LEFT and event.pressed):
+    print("Object has been clicked") #debugging      
 ```
-You can also use either of these:
-```
-if body.get_name() == "Player":
-if body.has_method("player_spotted"):
-```
-References:
 
-- [https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html](https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html)
-- [https://docs.godotengine.org/en/stable/tutorials/misc/instancing_with_signals.html](https://docs.godotengine.org/en/stable/tutorials/misc/instancing_with_signals.html)
-- [https://godot-es-docs.readthedocs.io/en/latest/getting_started/step_by_step/signals.html](https://godot-es-docs.readthedocs.io/en/latest/getting_started/step_by_step/signals.html)
-- [https://gdscript.com/signals-godot](https://gdscript.com/signals-godot)
-- [https://www.gdquest.com/docs/guidelines/best-practices/godot-gdscript/event-bus/](https://www.gdquest.com/docs/guidelines/best-practices/godot-gdscript/event-bus/)
+Note that if we don't add `event.pressed`, the event will detect both the press and the release. If you only want to detect the first click, add `event.pressed`
 
+## func _input(event)
 
-## Signals tutorial
-
-This example creates a **Zone** that can be traversed by **Player** and **Objeto**. When this happens, **Panel** logs each trespass in two counters, one for **Player** and one for **Objeto**.
-
-**Zone** creates the Godot's built-in signal `body_entered` via code, instead of creating it in the editor. **Zone** listen to its own `body_entered` signal with the function `_on_Zone_body_entered` that alerts when an object enters in the zone.
-
-**Player** can move using the WASD keys. **Player** also listen to **Zone**'s `body_entered` signal and creates his own reaction function `player_spotted` to alert of their own intrusion in the zone.
-
-**Objeto** can move by point and click with the mouse. **Objeto** is not interested in listening to the **Zone**'s `body_entered` signal, so it is not aware that is being monitored when entering in the zone.
-
-**Panel** listen to **Zone**'s `body_entered` signal and updates the trespass counter accordingly by using the function `increase_counter`.
-
-### Zone.gd
+For `func _input(event)` to work, `set_process_input(true)` must be included in `func _ready()`. Example:
 
 ```
-extends Area2D
+var clicked=false
+
+func _draw():
+  var r = Rect2(Vector2(), get_size())
+
+  if (clicked):
+    draw_rect(r, Color(1,0,0))
+  else:
+    draw_rect(r, Color(0,0,1))
 
 func _ready():
-# We create the built-in signal body_entered via code instead of using the editor
-	connect("body_entered",self,"_on_Zone_body_entered")
-
-func _on_Zone_body_entered(body):
-	if body.is_in_group("players"):
-		print("Zone's message: Player entered the ZONE")
-	else:
-		print("Zone's message: Unknown object entered the ZONE")
-```
-
-### Player.gd
-
-```
-extends KinematicBody2D
-
-export (int) var speed = 200
-var velocity = Vector2()
-
-func _ready():
-	add_to_group("players")
-	get_parent().get_node("Zone").connect("body_entered",self,"player_spotted")
-
-func player_spotted(body):
-	if body.is_in_group("players"):
-		print("Player's message: The Zone knows that I entered the ZONE")
-
-func get_input():
-	velocity = Vector2()
-
-	if Input.is_action_pressed('right'):
-		velocity.x += 1
-	if Input.is_action_pressed('left'):
-		velocity.x -= 1
-	if Input.is_action_pressed('down'):
-		velocity.y += 1
-	if Input.is_action_pressed('up'):
-		velocity.y -= 1
-
-	velocity = velocity.normalized() * speed
-
-func _physics_process(_delta):
-	get_input()
-	velocity = move_and_slide(velocity)
-```
-
-### Objeto.gd
-
-```
-extends KinematicBody2D
-
-var target = Vector2()
-const FOLLOW_SPEED = 4.0
+  set_process_input(true)
 
 func _input(event):
-	if event.is_action_pressed('click'):
-		target = get_global_mouse_position()
-
-func _physics_process(delta):
-	self.position = self.position.linear_interpolate(target, delta * FOLLOW_SPEED)
+  if (event.is_action_pressed("mouse_left_button")):
+    clicked=!clicked
+    update()
 ```
 
-### Panel.gd
+In the above example, a square will  switch colors between blue and red when the left mouse button in clicked.
 
+## Boolean switch
+We can use a bool variable as a switch. Check the example above and see how bool variable 'clicked' is used.
+
+## Position a node in the center of the screen
 ```
-extends Control
+position = get_viewport_rect().size / 2
+```
 
-var pcount = 0
-var ocount = 0
-
+## Change window size
+```
 func _ready():
-	get_parent().get_node("Zone").connect("body_entered",self,"increase_counter")
-	get_node("LPlayer").text = str(pcount)
-	get_node("LOther").text = str(ocount)
-	
-func increase_counter(body):
-	if body.is_in_group("players"):
-		pcount += 1
-		get_node("LPlayer").text = str(pcount)
-	else:
-		ocount += 	1
-		get_node("LOther").text = str(ocount)
+  OS.set_window_size(Vector2(1024, 780))
 ```
+
+## Add a node to a Group
+```
+func _ready():
+  add_to_group("players")
+```
+
+[http://docs.godotengine.org/en/latest/getting_started/step_by_step/scripting_continued.html#groups](http://docs.godotengine.org/en/latest/getting_started/step_by_step/scripting_continued.html#groups)
