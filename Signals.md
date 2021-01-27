@@ -66,8 +66,8 @@ You can use either `get_node()` or `find_node()`. Note that `get_node()` doesn't
 ### Example of a connected function:
 ```
 func _on_Zone_body_entered():
-  if body.is_in_group("players"):
-    print("Hello World")
+    if body.is_in_group("players"):
+        print("Hello World")
 ```
 You can also use either of these:
 ```
@@ -101,14 +101,14 @@ This example creates a **Zone** that can be traversed by **Player** and **Objeto
 extends Area2D
 
 func _ready():
-# We create the built-in signal body_entered via code instead of using the editor
-	connect("body_entered",self,"_on_Zone_body_entered")
+    # We create the built-in signal body_entered via code instead of using the editor
+    connect("body_entered",self,"_on_Zone_body_entered")
 
 func _on_Zone_body_entered(body):
-	if body.is_in_group("players"):
-		print("Zone's message: Player entered the ZONE")
-	else:
-		print("Zone's message: Unknown object entered the ZONE")
+    if body.is_in_group("players"):
+	print("Zone's message: Player entered the ZONE")
+    else:
+	print("Zone's message: Unknown object entered the ZONE")
 ```
 
 ### Player.gd
@@ -120,30 +120,30 @@ export (int) var speed = 200
 var velocity = Vector2()
 
 func _ready():
-	add_to_group("players")
-	get_parent().get_node("Zone").connect("body_entered",self,"player_spotted")
+    add_to_group("players")
+    get_parent().get_node("Zone").connect("body_entered",self,"player_spotted")
 
 func player_spotted(body):
-	if body.is_in_group("players"):
-		print("Player's message: The Zone knows that I entered the ZONE")
+    if body.is_in_group("players"):
+	print("Player's message: The Zone knows that I entered the ZONE")
 
 func get_input():
-	velocity = Vector2()
+    velocity = Vector2()
 
-	if Input.is_action_pressed('right'):
-		velocity.x += 1
-	if Input.is_action_pressed('left'):
-		velocity.x -= 1
-	if Input.is_action_pressed('down'):
-		velocity.y += 1
-	if Input.is_action_pressed('up'):
-		velocity.y -= 1
+    if Input.is_action_pressed('right'):
+	velocity.x += 1
+    if Input.is_action_pressed('left'):
+	velocity.x -= 1
+    if Input.is_action_pressed('down'):
+	velocity.y += 1
+    if Input.is_action_pressed('up'):
+	velocity.y -= 1
 
-	velocity = velocity.normalized() * speed
+    velocity = velocity.normalized() * speed
 
 func _physics_process(_delta):
-	get_input()
-	velocity = move_and_slide(velocity)
+    get_input()
+    velocity = move_and_slide(velocity)
 ```
 
 ### Objeto.gd
@@ -155,11 +155,11 @@ var target = Vector2()
 const FOLLOW_SPEED = 4.0
 
 func _input(event):
-	if event.is_action_pressed('click'):
-		target = get_global_mouse_position()
+    if event.is_action_pressed('click'):
+	target = get_global_mouse_position()
 
 func _physics_process(delta):
-	self.position = self.position.linear_interpolate(target, delta * FOLLOW_SPEED)
+    self.position = self.position.linear_interpolate(target, delta * FOLLOW_SPEED)
 ```
 
 ### Panel.gd
@@ -171,15 +171,15 @@ var pcount = 0
 var ocount = 0
 
 func _ready():
-	get_parent().get_node("Zone").connect("body_entered",self,"increase_counter")
-	get_node("LPlayer").text = str(pcount)
-	get_node("LOther").text = str(ocount)
+    get_parent().get_node("Zone").connect("body_entered",self,"increase_counter")
+    get_node("LPlayer").text = str(pcount)
+    get_node("LOther").text = str(ocount)
 	
 func increase_counter(body):
-	if body.is_in_group("players"):
-		pcount += 1
-		get_node("LPlayer").text = str(pcount)
-	else:
-		ocount += 	1
-		get_node("LOther").text = str(ocount)
+    if body.is_in_group("players"):
+	pcount += 1
+	get_node("LPlayer").text = str(pcount)
+    else:
+	ocount += 1
+ 	get_node("LOther").text = str(ocount)
 ```
