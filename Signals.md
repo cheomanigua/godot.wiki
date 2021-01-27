@@ -34,7 +34,36 @@ There are to types of signals in Godot:
     connect.("my_signal",self,"_on_my_signal_function")
     ```
 
-Example of a connected function:
+### Passing arguments
+```
+signal my_signal
+emit_signal("my_signal", arg1)
+connect("my_signal",self,"_on_my_signal")
+func _on_my_signal(arg1):
+```
+
+### Connecting from a different scene
+1. Preferred:
+```
+onready var my_script = load("res://scripts/my_script.gd").new()
+
+func _ready():
+    add_child(my_script)
+    my_script.connect("my_signal",self,"_on_my_signal_function")
+```
+
+2. Less preferred:
+```
+get_parent().get_node("Zone").connect("body_entered",self,"_on_Zone_body_entered")
+```
+or
+```
+get_tree().get_root().get_find("Zone", true, false).connect("body_entered",self,"_on_Zone_body_entered")
+```
+You can use either `get_node()` or `find_node()`. Note that `get_node()` doesn't need the three arguments that get_find needs.
+
+
+### Example of a connected function:
 ```
 func _on_Zone_body_entered():
   if body.is_in_group("players"):
