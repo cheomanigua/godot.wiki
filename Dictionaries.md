@@ -20,13 +20,14 @@ Assignments:
 - `inventory[1] = 2` is the same as above
 - `inventory.coin = 2` is the same as above
 
-Adding:
+Maths:
+- `inventory.["coin"] += 2` will increment the value of **coin** by 2.
+- `inventory.["coin"] -= 2` will decrease the value of **coin** by 2.
+
+Creating:
 - `inventory.["potion"] = 3` will create the key **potion** with the value **3**
 - `inventory.potion = 3` is the same as above
-- `inventory.["potion"] += 3` will increment the value of **potion** by 3.
 
-
-You can substitute `"coin"` for a variable if it fits your needs. See next section for a real example.
 
 ## Printing dictionaries
 - `print(inventory)`
