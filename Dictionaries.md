@@ -90,14 +90,14 @@ You can manage a **dynamic** dictionary by automatically allocating a new key or
 var inventory = {}
 
 func add_item(item):
-	if inventory.has(item):
-		var temp = inventory[item]
-		temp += 1
-		inventory[item] = temp
-		print("You have %d %s" % [inventory[item], item])
-	else:
-		inventory[item] = 1
-		print("You have %d %s" % [inventory[item], item])
+    if inventory.has(item):
+	var temp = inventory[item]
+	temp += 1
+	inventory[item] = temp
+	print("You have %d %s" % [inventory[item], item])
+    else:
+	inventory[item] = 1
+	print("You have %d %s" % [inventory[item], item])
 ```
 
 With the above setup, you can create a **item management** system. The example below shows how to decouple the responsibilities when the player picks up a coin and add it to the Player's inventory. The player enters an item's Area2D collision shape, whose `body_entered` signal is listened from **Item.gd**. Player scene is **Autoloaded** (global singleton), so the Player's `add_item()` function above can be accessed globally from any script:
@@ -107,15 +107,15 @@ With the above setup, you can create a **item management** system. The example b
 extends Area2D
 
 func _ready():
-	pickup(get_parent().get_name())
+    pickup(get_parent().get_name())
 
 func pickup(item):
-	connect("body_entered",self,"_on_body_entered",[item])
+    connect("body_entered",self,"_on_body_entered",[item])
 
 func _on_body_entered(body,item):
-	if body.get_name() == "Player":
-		Player.add_item(item)
-		queue_free()
+    if body.get_name() == "Player":
+	Player.add_item(item)
+	queue_free()
 ```
 
 ## Loading JSON files
@@ -129,22 +129,22 @@ extends Node
 var creature_data: Dictionary = {}
 
 func open_creatures_file() -> Dictionary:
-	var creature_data_file = File.new()
-	creature_data_file.open("res://Data/creatures.json", File.READ)
-	var creature_data_json = JSON.parse(creature_data_file.get_as_text())
-	creature_data_file.close()
-	return creature_data_json.result
+    var creature_data_file = File.new()
+    creature_data_file.open("res://Data/creatures.json", File.READ)
+    var creature_data_json = JSON.parse(creature_data_file.get_as_text())
+    creature_data_file.close()
+    return creature_data_json.result
 
 func _ready():
-	creature_data = open_creatures_file()
+    creature_data = open_creatures_file()
 
-	# Testing
-	print (creature_data.keys())
-	var creature_type = "Goblin"
-	print ("%s stats are:" % [creature_type])
-	for key in creature_data[creature_type]:
-		print ("%s : %s" % [key, creature_data[creature_type][key]])
-	print("%s strength is %d" % [creature_type, creature_data[creature_type]["Strength"]])
+    # Testing
+    print (creature_data.keys())
+    var creature_type = "Goblin"
+    print ("%s stats are:" % [creature_type])
+    for key in creature_data[creature_type]:
+	print ("%s : %s" % [key, creature_data[creature_type][key]])
+    print("%s strength is %d" % [creature_type, creature_data[creature_type]["Strength"]])
 ```
 
 
