@@ -13,14 +13,14 @@ Returns:
 - `inventory.keys()[0]` will return **coin**
 - `inventory.values()` will return **[5, 2, green]**
 - `inventory.values()[0]` will return **5**
-- `inventory` will return **{coin:5, gem: 2, color: green}**
+- `inventory` will return **{coin: 5, gem: 2, color: green}**
 
 Assignments:
 - `inventory["coin"] = 2` will change the value of **coin** from **5** to **2**
 - `inventory[1] = 2` is the same as above
 - `inventory.coin = 2` is the same as above
 
-Maths:
+Math:
 - `inventory.["coin"] += 2` will increment the value of **coin** by 2.
 - `inventory.["coin"] -= 2` will decrease the value of **coin** by 2.
 
