@@ -349,6 +349,7 @@ Holds an Object, but does not contribute to the reference count if the object is
 If you want the GUI to be independent from the Viewport camera (the GUI will remain in screen regardless of camera movement), create/change the parent node of the GUI scene to CanvasLayer.
 
 ## Pause
+```
 var is_paused: bool = false
 
 func _ready():
