@@ -1,11 +1,11 @@
 ## Freeze player
 ```
 func stop():
-	self.set_physics_process(false)
-	$AnimationPlayer.stop()
+    self.set_physics_process(false)
+    $AnimationPlayer.stop()
 
 func resume():
-	self.set_physics_process(true)
+    self.set_physics_process(true)
 ```
 
 ## KinematicBody2D
