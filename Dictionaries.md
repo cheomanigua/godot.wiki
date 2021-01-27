@@ -23,14 +23,8 @@ Assignments:
 Adding:
 - `inventory.["potion"] = 3` will create the key **potion** with the value **3**
 - `inventory.potion = 3` is the same as above
+- `inventory.["potion"] += 3` will increment the value of **potion** by 3.
 
-
-Dictionaries are always passed by reference. This means that they are not variables and cannot perform math directly on them. I you want to perform an addition to a value, do the following:
-```
-var temp = inventory["coin"]
-temp += 3
-inventory["coin"] = temp
-```
 
 You can substitute `"coin"` for a variable if it fits your needs. See next section for a real example.
 
