@@ -1,9 +1,9 @@
 Dictionaries contain a list of key-value pairs {"key" : "value"}. The key-value pairs can be of different types:
 ```
 var inventory {
-  "coin" : 5, 
-  "gem" : 2,
-  "color" : "green"
+    "coin" : 5, 
+    "gem" : 2,
+    "color" : "green"
 }
 ```
 Returns:
