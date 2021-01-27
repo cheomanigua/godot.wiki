@@ -5,8 +5,8 @@
 When left clicking in an Area2D, the message "Object has been clicked" will appear in the debug window. Create the following script to an Area2D node:
 ```
 func _input_event(viewport, event, shape_idx):
-  if (event is InputEventMouseButton and event.button_index == BUTTON_LEFT and event.pressed):
-    print("Object has been clicked") #debugging      
+    if (event is InputEventMouseButton and event.button_index == BUTTON_LEFT and event.pressed):
+        print("Object has been clicked") #debugging      
 ```
 
 Note that if we don't add `event.pressed`, the event will detect both the press and the release. If you only want to detect the first click, add `event.pressed`
@@ -45,20 +45,20 @@ For `func _input(event)` to work, `set_process_input(true)` must be included in 
 var clicked=false
 
 func _draw():
-  var r = Rect2(Vector2(), get_size())
+    var r = Rect2(Vector2(), get_size())
 
-  if (clicked):
-    draw_rect(r, Color(1,0,0))
-  else:
-    draw_rect(r, Color(0,0,1))
+    if (clicked):
+        draw_rect(r, Color(1,0,0))
+    else:
+        draw_rect(r, Color(0,0,1))
 
 func _ready():
-  set_process_input(true)
+    set_process_input(true)
 
 func _input(event):
-  if (event.is_action_pressed("mouse_left_button")):
-    clicked=!clicked
-    update()
+    if (event.is_action_pressed("mouse_left_button")):
+        clicked=!clicked
+        update()
 ```
 
 In the above example, a square will  switch colors between blue and red when the left mouse button in clicked.
@@ -77,7 +77,7 @@ position = get_viewport_rect().size / 2
 ## Change window size
 ```
 func _ready():
-  OS.set_window_size(Vector2(1024, 780))
+    OS.set_window_size(Vector2(1024, 780))
 ```
 
 ## Full screen automatic
@@ -89,7 +89,7 @@ OS.set_borderless_window(true) #unable to move
 ## Add a node to a Group
 ```
 func _ready():
-  add_to_group("players")
+    add_to_group("players")
 ```
 [http://docs.godotengine.org/en/latest/getting_started/step_by_step/scripting_continued.html#groups](http://docs.godotengine.org/en/latest/getting_started/step_by_step/scripting_continued.html#groups)
 
@@ -113,9 +113,9 @@ extends Node
 class_name Global
 
 enum SlotType {
-	SLOT_DEFAULT = 0,
-	SLOT_HEAD,
-	SLOT_FEET
+    SLOT_DEFAULT = 0,
+    SLOT_HEAD,
+    SLOT_FEET
 }
 ```
 
@@ -130,22 +130,22 @@ extends Node
 var creature_data: Dictionary = {}
 
 func open_creatures_file() -> Dictionary:
-	var creature_data_file = File.new()
-	creature_data_file.open("res://Data/creatures.json", File.READ)
-	var creature_data_json = JSON.parse(creature_data_file.get_as_text())
-	creature_data_file.close()
-	return creature_data_json.result
+    var creature_data_file = File.new()
+    creature_data_file.open("res://Data/creatures.json", File.READ)
+    var creature_data_json = JSON.parse(creature_data_file.get_as_text())
+    creature_data_file.close()
+    return creature_data_json.result
 
 func _ready():
-	creature_data = open_creatures_file()
+    creature_data = open_creatures_file()
 
-	# Testing
-	print (creature_data.keys())
-	var creature_type = "Goblin"
-	print ("%s stats are:" % [creature_type])
-	for key in creature_data[creature_type]:
-		print ("%s : %s" % [key, creature_data[creature_type][key]])
-	print("%s strength is %d" % [creature_type, creature_data[creature_type]["Strength"]])
+    # Testing
+    print (creature_data.keys())
+    var creature_type = "Goblin"
+    print ("%s stats are:" % [creature_type])
+    for key in creature_data[creature_type]:
+	print ("%s : %s" % [key, creature_data[creature_type][key]])
+    print("%s strength is %d" % [creature_type, creature_data[creature_type]["Strength"]])
 ```
 
 The above code will print:
@@ -170,25 +170,25 @@ extends KinematicBody2D
 onready var combat = load("res://Scripts/Logic/combat.gd").new()
 
 export (Dictionary) var stats = {
-		"strength" : 4,
-		"intelligence" : 4,
-		"dexterity" : 3,
-		"endurance" : 6,
-		"health" : 10,
-		}
+    "strength" : 4,
+    "intelligence" : 4,
+    "dexterity" : 3,
+    "endurance" : 6,
+    "health" : 10,
+}
 
 func get_stat(stat):
-		return stats[stat]
+    return stats[stat]
 
 func _ready():
-	    add_child(combat)
+    add_child(combat)
 
 # warning-ignore:return_value_discarded
-		$HitBox.connect("body_entered",self,"_on_Orc_body_entered")
+$HitBox.connect("body_entered",self,"_on_Orc_body_entered")
 
 func _on_Orc_body_entered(body):
-		if body.get_name() == "Player":
-				combat.attack(self)
+    if body.get_name() == "Player":
+        combat.attack(self)
 ```
 
 ### combat.gd
@@ -196,25 +196,25 @@ func _on_Orc_body_entered(body):
 extends Node
 
 func attack(enemy):
-		var health = enemy.get_stat("health")
-		randomize()
-		var percentage = randi() % 10
-		if percentage > Player.get_stat("dexterity"):
-				print("%s Missed" % [Player.get_name()])
-		else:
-				var damage = randi() % Player.get_stat("strength") + 1
-				health -= damage
-				print ("%s was hit by %s for %d hit points." % [enemy.get_name(), Player.get_name(), damage])
+    var health = enemy.get_stat("health")
+    randomize()
+    var percentage = randi() % 10
+    if percentage > Player.get_stat("dexterity"):
+	print("%s Missed" % [Player.get_name()])
+    else:
+	var damage = randi() % Player.get_stat("strength") + 1
+	health -= damage
+	print ("%s was hit by %s for %d hit points." % [enemy.get_name(), Player.get_name(), damage])
 
-		enemy.stats.health = health
-		status(enemy,health)
+    enemy.stats.health = health
+    status(enemy,health)
 
 func status(enemy,health):
-		if health > 0:
-				print("%s health is %d" % [enemy.get_name(), health])
-		else:
-				print("%s died" % [enemy.get_name()])
-				enemy.queue_free()
+    if health > 0:
+	print("%s health is %d" % [enemy.get_name(), health])
+    else:
+	print("%s died" % [enemy.get_name()])
+	enemy.queue_free()
 ```
 
 ## Changing Node instances textures in the editor
@@ -226,10 +226,10 @@ extends Area2D
 export(Texture) onready var texture setget texture_set, texture_get
 
 func texture_set(newtexture):
-	$Sprite.texture = newtexture
+    $Sprite.texture = newtexture
 
 func texture_get():
-	return $Sprite.texture
+    return $Sprite.texture
 ```
 You will now be able to select a different texture for each node instance in the editor. This is great for level creation, as you will be able to differentiate between several types of potions, keys, etc.
 
@@ -237,15 +237,15 @@ You will now be able to select a different texture for each node instance in the
 ### At run time
 ```
 func _ready():
-	var texture = load("%s" % creature_stats.Texture)
-	get_node("Sprite").texture = texture
+    var texture = load("%s" % creature_stats.Texture)
+    get_node("Sprite").texture = texture
 ```
 
 ### At compile time
 ```
 func _ready():
-	var texture = preload("res://Images/Characters/orc.png")
-	get_node("Sprite").texture = texture
+    var texture = preload("res://Images/Characters/orc.png")
+    get_node("Sprite").texture = texture
 ```
 
 ## .new() vs .instance()
@@ -306,8 +306,8 @@ export (String) var item_name
 export (int) var item_quantity = 1
 
 func initialize(name: String, quantity: int):
-	item_name = name
-	item_quantity = quantity
+    item_name = name
+    item_quantity = quantity
 ```
 
 Note the we can instantiate the item scene both via editor at compile time with the export variables, and via code at run time with the rest of the code. 
@@ -338,8 +338,8 @@ When importing a resource, you can use either load or preload.
 
 You can choose exactly when to free the queue by adding the following code in any method that you are gonna call:
 ```
-    if is_queued_for_deletion():
-        return
+if is_queued_for_deletion():
+    return
 ```
 [WeakRef](https://www.google.com/url?q=https%3A%2F%2Fdocs.godotengine.org%2Fen%2Fstable%2Fclasses%2Fclass_weakref.html&sa=D&sntz=1&usg=AFQjCNHTidCgBYGxTp3TfVAt28gqdxJLGg)
 
@@ -353,18 +353,18 @@ If you want the GUI to be independent from the Viewport camera (the GUI will rem
 var is_paused: bool = false
 
 func _ready():
-	pause_mode = Node.PAUSE_MODE_PROCESS # On player node, for instance
+    pause_mode = Node.PAUSE_MODE_PROCESS # On player node, for instance
 
 func _unhandled_input(event):
     if (event.is_action_pressed("pause")):
-		 is_paused = !is_paused
-		 pause()
+	is_paused = !is_paused
+	pause()
 
 func pause():
-	if is_paused:
-		get_tree().paused = true
-		set_physics_process(false)
-	else:
-		get_tree().paused = false
-		set_physics_process(true)
+    if is_paused:
+	get_tree().paused = true
+	set_physics_process(false)
+    else:
+ 	get_tree().paused = false
+	set_physics_process(true)
 ```
