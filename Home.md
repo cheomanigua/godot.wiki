@@ -66,6 +66,9 @@ In the above example, a square will  switch colors between blue and red when the
 ## Boolean switch
 We can use a bool variable as a switch. Check the example above and see how bool variable 'clicked' is used.
 
+## Camera
+Add a camera node as children to the player and set the **Current** property to "On" in the Inspector.
+
 ## Position a node in the center of the screen
 ```
 position = get_viewport_rect().size / 2
@@ -77,10 +80,139 @@ func _ready():
   OS.set_window_size(Vector2(1024, 780))
 ```
 
+## Full screen automatic
+```
+OS.set_window_fullscreen(true)
+OS.set_borderless_window(true) #unable to move
+```
+
 ## Add a node to a Group
 ```
 func _ready():
   add_to_group("players")
 ```
-
 [http://docs.godotengine.org/en/latest/getting_started/step_by_step/scripting_continued.html#groups](http://docs.godotengine.org/en/latest/getting_started/step_by_step/scripting_continued.html#groups)
+
+## Timer
+```
+$Label.text = message
+yield(get_tree().create_timer(5.0), "timeout")
+$Label.text = ""
+```
+The code above shows a message during 5 seconds
+
+## Autoload (Singleton)
+- When autoloading the Player, **ALWAYS** use the Player scene, and not the Player script. Otherwise, you will get `get_node: "node not found"` error when trying to call the children nodes from a script.
+- It is not possible to export ENUMs from a singleton. For instance, if **Global** is a singleton and has an ENUM called **SlotType**, this export won't work:
+```
+export(Global.SlotType) var slotType = Global.SlotType;
+```
+The workaround is to declare singleton in a separate script, add ENUMS there and declare as class. For instance, we create **Global.gd**:
+```
+extends Node
+class_name Global
+
+enum SlotType {
+	SLOT_DEFAULT = 0,
+	SLOT_HEAD,
+	SLOT_FEET
+}
+```
+
+## Loading JSON files
+Example file: [https://drive.google.com/file/d/1EngStPfZxbTGDxjVKbe7Zql3kBepNaq3/view?usp=sharing](https://drive.google.com/file/d/1EngStPfZxbTGDxjVKbe7Zql3kBepNaq3/view?usp=sharing)
+
+1. JSON file is downloaded to Godot project at location *res://Data/Creatures.json*
+2. A Global singleton script in created:
+```
+extends Node
+
+var creature_data: Dictionary = {}
+
+func open_creatures_file() -> Dictionary:
+	var creature_data_file = File.new()
+	creature_data_file.open("res://Data/creatures.json", File.READ)
+	var creature_data_json = JSON.parse(creature_data_file.get_as_text())
+	creature_data_file.close()
+	return creature_data_json.result
+
+func _ready():
+	creature_data = open_creatures_file()
+
+	# Testing
+	print (creature_data.keys())
+	var creature_type = "Goblin"
+	print ("%s stats are:" % [creature_type])
+	for key in creature_data[creature_type]:
+		print ("%s : %s" % [key, creature_data[creature_type][key]])
+	print("%s strength is %d" % [creature_type, creature_data[creature_type]["Strength"]])
+```
+
+The above code will print:
+```
+[Player, Human, Orc, Goblin, Adivía, Agoiru]
+Goblin stats are:
+strength : 5
+intelligence : 5
+dexterity : 7
+endurance : 5
+health : 10
+Goblin strength is 5
+```
+
+## Combat
+We can decouple the combat by creating a combat system. Remember that Player scene is autoloaded, so any of its properties can be accessed globally from any script.
+
+### Orc.gd
+```
+extends KinematicBody2D
+
+onready var combat = load("res://Scripts/Logic/combat.gd").new()
+
+export (Dictionary) var stats = {
+		"strength" : 4,
+		"intelligence" : 4,
+		"dexterity" : 3,
+		"endurance" : 6,
+		"health" : 10,
+		}
+
+func get_stat(stat):
+		return stats[stat]
+
+func _ready():
+	    add_child(combat)
+
+# warning-ignore:return_value_discarded
+		$HitBox.connect("body_entered",self,"_on_Orc_body_entered")
+
+func _on_Orc_body_entered(body):
+		if body.get_name() == "Player":
+				combat.attack(self)
+```
+
+### _combat.gd
+extends Node
+
+func attack(enemy):
+		var health = enemy.get_stat("health")
+		randomize()
+		var percentage = randi() % 10
+		if percentage > Player.get_stat("dexterity"):
+				print("%s Missed" % [Player.get_name()])
+		else:
+				var damage = randi() % Player.get_stat("strength") + 1
+				health -= damage
+				print ("%s was hit by %s for %d hit points." % [enemy.get_name(), Player.get_name(), damage])
+
+		enemy.stats.health = health
+		status(enemy,health)
+
+func status(enemy,health):
+		if health > 0:
+				print("%s health is %d" % [enemy.get_name(), health])
+		else:
+				print("%s died" % [enemy.get_name()])
+				enemy.queue_free()
+```
+
