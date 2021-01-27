@@ -47,7 +47,7 @@ var a = randi() % inventory.size()
 print(inventory.keys()[a])
 ```
 
-### Deep Copy
+## Deep Copy
 ```
 var copied_dictionary = str2var(var2str(original_dictionary))
 ```
