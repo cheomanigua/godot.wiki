@@ -13,3 +13,8 @@ This is a static physics body, meaning it is designed to represent non-moving ob
 ## parents vs owners
 - A node's **parent** is a node that is one level up the node's hierarchy.
 - A node's **owner** is one that the node will be saved along with. Eg: If you make a node from script in the editor, it will have a default owner of null. Therefore it won't be saved with the currently edited scene.
+
+## Drawing order
+- The standard way to ensuring that a node is correctly drawn 'in front' or 'behind' others is to manipulate the order of the nodes in the scene panel. Perhaps counterintuitively, the topmost nodes in the scene panel are drawn on behind lower ones in the viewport. 
+- 2D nodes also have a property for controlling their drawing order called [z_index](https://docs.godotengine.org/en/stable/classes/class_node2d.html#class-node2d-property-z-index).
+- You can also use [CanvasLayers](https://docs.godotengine.org/en/stable/tutorials/2d/canvas_layers.html) to control the drawing order of nodes. They are specially useful to draw parallax backgrounds, UIs and transitions.
