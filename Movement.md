@@ -18,13 +18,13 @@ func _physics_process(delta):
     var motion = Vector2()
 
     if (Input.is_action_pressed("ui_up")):
-        motion += Vector2(0, -1)
+        motion += Vector2.UP
     if (Input.is_action_pressed("ui_down")):
-        motion += Vector2(0, 1)
+        motion += Vector2.DOWN
     if (Input.is_action_pressed("ui_left")):
-        motion += Vector2(-1, 0)
+        motion += Vector2.LEFT
     if (Input.is_action_pressed("ui_right")):
-        motion += Vector2(1, 0)
+        motion += Vector2.RIGHT
  
     motion = motion.normalized()*MOTION_SPEED
     move_and_slide(motion)
@@ -133,10 +133,10 @@ var can_move = true
 var facing = 'ui_right'
 
 var moves = {
-    'ui_right': Vector2(1, 0),
-    'ui_left': Vector2(-1, 0),
-    'ui_up': Vector2(0, -1),
-    'ui_down': Vector2(0, 1)
+    'ui_right': Vector2.RIGHT,
+    'ui_left': Vector2.LEFT,
+    'ui_up': Vector2.UP,
+    'ui_down': Vector2.DOWN
 }
 
 var raycasts = {
