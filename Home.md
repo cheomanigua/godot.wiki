@@ -368,3 +368,15 @@ func pause():
  	get_tree().paused = false
 	set_physics_process(true)
 ```
+
+## Creating "variables" dynamically
+```
+var vars: Dictionary
+var bonus_index := 9 # this is the value of the JSON file, starting in strength_bonus
+for key in Player.stats:
+    # Dynamically creating variables of Player stats keys and assigning JSON file value
+    vars[key] = Data.item_data[item_name].values()[bonus_index]
+    if vars[key] != null:
+	$Label.text += "\n%s %s%d" % [key.capitalize(), plus, vars[key]]
+    bonus_index += 1
+```
