@@ -40,9 +40,7 @@ var inventory:Dictionary = {}
 
 func add_item(name,quantity):
     if inventory.has(name):
-	var temp = inventory[name]
-	temp += quantity
-	inventory[name] = temp
+	inventory[name] += quantity
     else:
 	inventory[name] = quantity
 ```
@@ -75,9 +73,7 @@ var inventory:Dictionary = {}
 
 func add_item(name,quantity):
     if inventory.has(name):
-	var temp = inventory[name]
-	temp += quantity
-	inventory[name] = temp
+	inventory[name] += quantity
     else:
 	inventory[name] = quantity
 
