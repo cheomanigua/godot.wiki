@@ -377,6 +377,6 @@ for key in Player.stats:
     # Dynamically creating variables of Player stats keys and assigning JSON file value
     vars[key] = Data.item_data[item_name].values()[bonus_index]
     if vars[key] != null:
-	$Label.text += "\n%s %s%d" % [key.capitalize(), plus, vars[key]]
+	$Label.text += "\n%s %s%d" % [key.capitalize(), vars[key]]
     bonus_index += 1
 ```
