@@ -25,7 +25,7 @@ Math:
 - `inventory.["coin"] -= 2` will decrease the value of **coin** by 2.
 
 Creating:
-- `inventory.["potion"] = 3` will create the key **potion** with the value **3**
+- `inventory["potion"] = 3` will create the key **potion** with the value **3**
 - `inventory.potion = 3` is the same as above
 
 
